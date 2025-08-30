@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學that子句</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .step-container {
+            transition: all 0.5s ease-in-out;
+        }
+        .hidden-step {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-3xl w-full">
+
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-2">學that子句</h1>
+        <p class="text-center text-gray-600 mb-8">用這首經典歌曲，掌握英文語法與單字！</p>
+
+        <!-- Step 1: Vocabulary Match -->
+        <div id="step1" class="step-container space-y-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">第一步：單字配對</h2>
+            <div id="vocab-grid" class="grid grid-cols-2 gap-4">
+                <!-- Vocab cards will be generated here by JS -->
+            </div>
+            <div id="vocab-feedback" class="text-center mt-4 text-lg font-medium"></div>
+            <button id="step1-next-btn" class="w-full bg-blue-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-blue-600 transition-colors duration-300 transform scale-100 opacity-0 pointer-events-none">進入下一步</button>
+        </div>
+
+        <!-- Step 2: Fill-in-the-Blanks -->
+        <div id="step2" class="step-container hidden-step space-y-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">第二步：聽力填空</h2>
+            <p class="text-center text-gray-600 mb-4">請點擊播放鍵，聆聽歌曲片段並填入空格。</p>
+            <div class="flex flex-col items-center space-y-4">
+                <audio id="audio-clip" controls class="w-full max-w-md rounded-lg shadow-md">
+                    <source src="uploaded:Gotye - Somebody That I Used To Know (feat. Kimbra) [Official Music Video].mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+                <div class="text-lg font-medium text-gray-700">
+                    <p>Now and then I think of when we were together</p>
+                    <p>Like when you said you felt so happy you could die</p>
+                    <p>Told myself <span class="font-bold">that</span> you were right for me</p>
+                    <p>But felt so lonely in your company</p>
+                    <p class="mb-2">But that was love and it's an ache I still remember</p>
+                    <p>But you didn't have to <select id="fill1" class="px-2 py-1 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"><option value="">--</option></select></p>
+                    <p>Make out like it never happened</p>
+                    <p>And <select id="fill2" class="px-2 py-1 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"><option value="">--</option></select> we were nothing</p>
+                    <p>And I don't even need your love</p>
+                    <p>But you treat me like a <select id="fill3" class="px-2 py-1 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"><option value="">--</option></select></p>
+                    <p>And that feels so rough</p>
+                </div>
+            </div>
+            <button id="check-fill-btn" class="w-full bg-blue-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-blue-600 transition-colors duration-300">檢查答案</button>
+            <div id="fill-feedback" class="text-center mt-4 text-lg font-medium"></div>
+            <button id="step2-next-btn" class="w-full bg-blue-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-blue-600 transition-colors duration-300 transform scale-100 opacity-0 pointer-events-none">進入下一步</button>
+        </div>
+
+        <!-- Step 3: Theme and Title -->
+        <div id="step3" class="step-container hidden-step space-y-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">第三步：歌曲主題</h2>
+            <p class="text-center text-gray-600 mb-4">這首歌名是 **"Somebody That I Used to Know"**。你覺得這首歌想表達什麼主題呢？</p>
+            <textarea id="theme-guess" class="w-full h-32 p-4 rounded-xl border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="寫下你的想法..."></textarea>
+            <button id="step3-next-btn" class="w-full bg-blue-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-blue-600 transition-colors duration-300">進入下一步</button>
+        </div>
+
+        <!-- Step 4: Video and Lyrics -->
+        <div id="step4" class="step-container hidden-step space-y-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">第四步：完整影片與歌詞</h2>
+            <p class="text-center text-gray-600 mb-4">現在，觀看完整的音樂影片，並跟著歌詞一起唱吧！</p>
+            <div class="w-full aspect-video rounded-xl shadow-md overflow-hidden">
+                <video id="full-video" controls class="w-full h-full">
+                    <source src="uploaded:Gotye - Somebody That I Used To Know (feat. Kimbra) [Official Music Video] - gotyemusic (720p, h264).mp4" type="video/mp4">
+                    你的瀏覽器不支援影片播放。
+                </video>
+            </div>
+            <div class="bg-gray-50 text-gray-800 p-6 rounded-lg text-lg text-left leading-relaxed max-h-96 overflow-y-auto lyrics-container border border-gray-200 mt-6">
+                <pre id="lyrics" class="font-sans whitespace-pre-wrap"></pre>
+            </div>
+            <button id="step4-next-btn" class="w-full bg-blue-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-blue-600 transition-colors duration-300">進入下一步</button>
+        </div>
+
+        <!-- Step 5: Discussion Questions -->
+        <div id="step5" class="step-container hidden-step space-y-6">
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4 text-center">第五步：問題討論</h2>
+            <p class="text-center text-gray-600 mb-4">思考這些問題，並用英文分享你的想法。</p>
+            <div class="space-y-4 text-gray-700">
+                <p class="font-bold">1. Have you ever lost touch with a close friend? What was that experience like?</p>
+                <p class="font-bold">2. The song talks about treating someone like a stranger. Why do you think people sometimes act this way after a breakup?</p>
+                <p class="font-bold">3. What does "somebody that I used to know" mean to you personally? Can it be about more than just a romantic relationship?</p>
+            </div>
+            <button id="start-over-btn" class="w-full bg-green-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-green-600 transition-colors duration-300">重新開始</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const vocabPairs = [
+                { en: 'stranger', zh: '(n.) 陌生人' },
+                { en: 'recall', zh: '(v.) 回想' },
+                { en: 'cut me off', zh: '(ph.) 中斷；切斷聯繫' },
+                { en: 'ghost', zh: '(n.) 鬼魂' },
+                { en: 'used to', zh: '(ph.) 過去曾經 + VR' },
+                { en: 'messed up', zh: '(ph.) 搞砸了' }
+            ];
+
+            const fillBlanksAnswers = [
+                { id: 'fill1', answer: 'cut me off' },
+                { id: 'fill2', answer: 'that' },
+                { id: 'fill3', answer: 'stranger' }
+            ];
+
+            const correctFillSentence = `But you didn't have to **cut me off**
+Make out like it never happened
+And **that** we were nothing
+And I don't even need your love
+But you treat me like a **stranger**`;
+
+            const lyricsText = `Now and then I think of when we were together
+Like when you said you felt so happy you could die
+Told myself that you were right for me
+But felt so lonely in your company
+But that was love and it's an ache I still remember
+
+You can get addicted to a certain kind of sadness
+Like resignation to the end
+Always the end
+So when we found that we could not make sense
+Well you said that we would still be friends
+But I'll admit that I was glad that it was over
+
+But you didn't have to cut me off
+Make out like it never happened
+And that we were nothing
+And I don't even need your love
+But you treat me like a stranger
+And that feels so rough
+You didn't have to stoop so low
+Have your friends collect your records
+And then change your number
+I guess that I don't need that though
+Now you're just somebody that I used to know
+
+Now and then I think of all the times you screwed me over
+But had me believing it was always something that I'd done
+And I don't wanna live that way
+Reading into every word you say
+You said that you could let it go 
+And I wouldn't catch you hung up on somebody that you used to know...
+
+But you didn't have to cut me off
+Make out like it never happened
+And that we were nothing
+And I don't even need your love
+But you treat me like a stranger
+And that feels so rough
+You didn't have to stoop so low
+Have your friends collect your records
+And then change your number
+I guess that I don't need that though
+Now you're just somebody that I used to know
+
+I used to know
+That I used to know
+
+Somebody...`;
+
+            let selected = [];
+            let matched = 0;
+
+            const audioClip = document.getElementById('audio-clip');
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            const step4 = document.getElementById('step4');
+            const step5 = document.getElementById('step5');
+
+            function showStep(stepId) {
+                document.querySelectorAll('.step-container').forEach(step => {
+                    step.classList.add('hidden-step');
+                });
+                document.getElementById(stepId).classList.remove('hidden-step');
+            }
+
+            // Step 1: Vocabulary Match
+            function createVocabCards() {
+                const pairs = [...vocabPairs.flatMap(p => [{ text: p.en, type: 'en' }, { text: p.zh, type: 'zh' }])].sort(() => Math.random() - 0.5);
+                const grid = document.getElementById('vocab-grid');
+                grid.innerHTML = '';
+                pairs.forEach(pair => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white p-4 rounded-xl shadow-md cursor-pointer text-center hover:bg-gray-200 transition-colors duration-200';
+                    card.textContent = pair.text;
+                    card.dataset.type = pair.type;
+                    card.addEventListener('click', () => handleCardClick(card, pair));
+                    grid.appendChild(card);
+                });
+            }
+
+            function handleCardClick(card, pair) {
+                if (card.classList.contains('bg-green-100') || selected.length === 2) {
+                    return;
+                }
+                card.classList.add('bg-blue-200');
+                selected.push(card);
+
+                if (selected.length === 2) {
+                    const [card1, card2] = selected;
+                    const pair1 = vocabPairs.find(p => p.en === card1.textContent || p.zh === card1.textContent);
+                    const pair2 = vocabPairs.find(p => p.en === card2.textContent || p.zh === card2.textContent);
+
+                    if (pair1 && pair1 === pair2) {
+                        card1.classList.remove('bg-blue-200');
+                        card2.classList.remove('bg-blue-200');
+                        card1.classList.add('bg-green-100');
+                        card2.classList.add('bg-green-100');
+                        document.getElementById('vocab-feedback').textContent = '配對成功！';
+                        matched += 2;
+                    } else {
+                        card1.classList.add('bg-red-200');
+                        card2.classList.add('bg-red-200');
+                        document.getElementById('vocab-feedback').textContent = '配對錯誤，請再試一次。';
+                        setTimeout(() => {
+                            card1.classList.remove('bg-red-200', 'bg-blue-200');
+                            card2.classList.remove('bg-red-200', 'bg-blue-200');
+                            document.getElementById('vocab-feedback').textContent = '';
+                        }, 1000);
+                    }
+                    selected = [];
+
+                    if (matched === vocabPairs.length * 2) {
+                        document.getElementById('step1-next-btn').classList.remove('opacity-0', 'pointer-events-none');
+                    }
+                }
+            }
+            createVocabCards();
+
+            // Step 2: Fill-in-the-Blanks
+            const fillSelects = document.querySelectorAll('#step2 select');
+            fillSelects.forEach((select, index) => {
+                const options = [...vocabPairs.map(p => p.en), 'that'].sort(() => Math.random() - 0.5);
+                options.forEach(option => {
+                    const opt = document.createElement('option');
+                    opt.value = option;
+                    opt.textContent = option;
+                    select.appendChild(opt);
+                });
+            });
+
+            document.getElementById('check-fill-btn').addEventListener('click', () => {
+                let allCorrect = true;
+                fillBlanksAnswers.forEach(item => {
+                    const select = document.getElementById(item.id);
+                    if (select.value !== item.answer) {
+                        allCorrect = false;
+                        select.classList.remove('border-gray-300');
+                        select.classList.add('border-red-500');
+                    } else {
+                        select.classList.remove('border-red-500');
+                        select.classList.add('border-green-500');
+                    }
+                });
+
+                const feedback = document.getElementById('fill-feedback');
+                if (allCorrect) {
+                    feedback.textContent = '太棒了！全部正確！';
+                    feedback.classList.remove('text-red-500');
+                    feedback.classList.add('text-green-500');
+                    document.getElementById('step2-next-btn').classList.remove('opacity-0', 'pointer-events-none');
+                } else {
+                    feedback.textContent = '有些答案不正確，請再試試。';
+                    feedback.classList.remove('text-green-500');
+                    feedback.classList.add('text-red-500');
+                }
+            });
+
+            // Navigation
+            document.getElementById('step1-next-btn').addEventListener('click', () => showStep('step2'));
+            document.getElementById('step2-next-btn').addEventListener('click', () => showStep('step3'));
+            document.getElementById('step3-next-btn').addEventListener('click', () => showStep('step4'));
+            document.getElementById('step4-next-btn').addEventListener('click', () => showStep('step5'));
+            document.getElementById('start-over-btn').addEventListener('click', () => {
+                location.reload();
+            });
+
+            // Lyrics display
+            document.getElementById('lyrics').textContent = lyricsText;
+        });
+    </script>
+</body>
+</html>
